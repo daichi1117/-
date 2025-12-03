@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>公共ニュースクイズ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body {
+        font-family: sans-serif;
+        padding: 20px;
+        background: #fafafa;
+        line-height: 1.8;
+    }
+    h1 {
+        text-align: center;
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    .question {
+        background: white;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        font-size: 1em;
+    }
+    button {
+        padding: 12px;
+        width: 100%;
+        font-size: 1.1em;
+        margin-top: 15px;
+        border: none;
+        border-radius: 6px;
+        background: #4c8bf5;
+        color: white;
+    }
+    .correct { color: #008000; font-weight: bold; }
+    .wrong { color: #d00000; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>公共ニュースクイズ</h1>
+
+<div id="quiz"></div>
+
+<button onclick="checkAll()">まとめて採点する</button>
+<button onclick="fillAnswers()">正答を全部入れる</button>
+
+<script>
+const data = [
+  {q:"米アマゾンは10月28日から最大いくら値下げを開始したか？", a:"3万円"},
+  {q:"与野党6党が再開したのは、何の暫定税率の廃止に向けた協議か？", a:"ガソリンの暫定税率"},
+  {q:"AI電力インフラへの対米投資に関心を示した日本企業は何社か？", a:"8社"},
+  {q:"NVIDIAは時価総額で世界初のいくらを突破したか？", a:"5兆ドル"},
+  {q:"高校無償化の具体策で対象外としたのはどのような生徒か？", a:"外国籍の生徒"},
+  {q:"純資産1500億円以上のビリオネアは何人か？", a:"3500人"},
+  {q:"ドコモが提携した衛星放送会社はどこか？", a:"WOWOW"},
+  {q:"任天堂Switch2の累計販売台数は何万台か？", a:"1036万台"},
+  {q:"クマ捕獲で自衛隊が運ぶ100キロ超のものは何か？", a:"箱わな"},
+  {q:"NTTドコモが月額418円で提供するとした使い放題は何か？", a:"充電器の使い放題"},
+  {q:"中国が一部停止するとしたのはどの国向けの関税か？", a:"米国"},
+  {q:"ソフトバンクとOpenAIが日本で設立するのは何を提供する会社か？", a:"経営支援AI"},
+  {q:"がん新薬開発数が世界首位となった国はどこか？", a:"中国"},
+  {q:"オオウナギが陸上でも行うと判明した行動は何か？", a:"陸上での狩り"},
+  {q:"レアメタル対米禁輸を1年間解除した国はどこか？", a:"中国"},
+  {q:"Suicaチャージ上限はいくらに引き上げられたか？", a:"30万円"},
+  {q:"ポケパークカントーの開業予定時期はいつか？", a:"2026年2月"},
+  {q:"国家公務員給与は何％以上の増額か？", a:"3％超"},
+  {q:"オリックスが上方修正したのは何期の純利益か？", a:"26年3月期"},
+  {q:"好調要因の1つとされた売却益はどこの再エネ企業か？", a:"インド"},
+  {q:"三菱UFJがアプリに連携した技術は何か？", a:"ChatGPT"},
+  {q:"注意が呼びかけられたのは何の影響か？", a:"太陽フレア"},
+  {q:"コメ5キロの平均価格はいくらか？", a:"4316円"},
+  {q:"電気・ガス代補助は月いくら以上に倍増される方向か？", a:"2000円以上"},
+  {q:"日本渡航自粛を呼びかけた国はどこか？", a:"中国"},
+  {q:"2025年7〜9月期の実質GDPは何％か？", a:"-1.8％"},
+  {q:"Panasonicが参入した美容商品の分野は何か？", a:"美容シャワーヘッド"}
+];
+
+const quizDiv = document.getElementById("quiz");
+
+data.forEach((item, i) => {
+    quizDiv.innerHTML += `
+    <div class="question">
+        <div><b>Q${i+1}.</b> ${item.q}</div>
+        <input id="q${i}" type="text" placeholder="答えを入力">
+        <div id="res${i}"></div>
+    </div>`;
+});
+
+function checkAll(){
+    data.forEach((item, i)=>{
+        const val = document.getElementById("q"+i).value.trim();
+        const res = document.getElementById("res"+i);
+        if(val === item.a){
+            res.innerHTML = "<span class='correct'>正解！</span>";
+        } else {
+            res.innerHTML = "<span class='wrong'>不正解… 正答: "+item.a+"</span>";
+        }
+    });
+}
+
+function fillAnswers(){
+    data.forEach((item, i)=>{
+        document.getElementById("q"+i).value = item.a;
+    });
+}
+</script>
+
+</body>
+</html>
